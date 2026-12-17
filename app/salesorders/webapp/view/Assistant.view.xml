@@ -1,0 +1,91 @@
+<mvc:View
+  controllerName="salesagent.controller.Assistant"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+  height="100%">
+  <Page id="chatPage" showHeader="false" enableScrolling="true">
+    <subHeader>
+      <OverflowToolbar>
+        <Title text="{i18n>assistantTitle}" level="H2" />
+        <ToolbarSpacer />
+        <Button icon="sap-icon://add" text="{i18n>newChat}" press=".onNewChat" />
+      </OverflowToolbar>
+    </subHeader>
+    <content>
+      <List
+        id="chatList"
+        class="chatList"
+        showSeparators="None"
+        backgroundDesign="Transparent"
+        items="{chat>/messages}">
+        <CustomListItem>
+          <HBox
+            class="chatRow"
+            width="100%"
+            justifyContent="{= ${chat>role} === 'user' ? 'End' : 'Start'}">
+            <VBox>
+              <core:HTML content="{chat>html}" sanitizeContent="false" />
+              <HBox
+                class="sapUiTinyMarginTop sapUiSmallMarginBegin"
+                visible="{= ${chat>kind} === 'approval' &amp;&amp; !${chat>decision} }">
+                <Button
+                  text="{i18n>approve}"
+                  type="Accept"
+                  icon="sap-icon://accept"
+                  enabled="{= !${chat>/busy} }"
+                  press=".onApprove" />
+                <Button
+                  class="sapUiTinyMarginBegin"
+                  text="{i18n>reject}"
+                  type="Reject"
+                  icon="sap-icon://decline"
+                  enabled="{= !${chat>/busy} }"
+                  press=".onReject" />
+              </HBox>
+            </VBox>
+          </HBox>
+        </CustomListItem>
+      </List>
+      <HBox class="chatSuggestions" wrap="Wrap" visible="{= ${chat>/messages}.length &lt; 2 }">
+        <Button
+          text="{i18n>suggestLatest}"
+          press=".onSuggestion"
+          customData:prompt="Show the latest sales order and its details" />
+        <Button
+          class="sapUiTinyMarginBegin"
+          text="{i18n>suggestOpen}"
+          press=".onSuggestion"
+          customData:prompt="Show the open sales orders of customer AC01" />
+        <Button
+          class="sapUiTinyMarginBegin"
+          text="{i18n>suggestCreate}"
+          press=".onSuggestion"
+          customData:prompt="Create a sales order for customer 9000000002, material KAVITHA123, quantity 1." />
+      </HBox>
+      <BusyIndicator
+        class="chatBusy"
+        visible="{chat>/busy}"
+        text="{i18n>thinking}"
+        size="1.5rem" />
+    </content>
+    <footer>
+      <Toolbar>
+        <Input
+          id="prompt"
+          width="100%"
+          value="{chat>/prompt}"
+          placeholder="{i18n>promptPlaceholder}"
+          enabled="{= !${chat>/busy} }"
+          submit=".onSend" />
+        <Button
+          type="Emphasized"
+          icon="sap-icon://paper-plane"
+          text="{i18n>send}"
+          enabled="{= !${chat>/busy} }"
+          press=".onSend" />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>

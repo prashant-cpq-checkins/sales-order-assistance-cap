@@ -1,0 +1,33 @@
+<mvc:View
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true"
+  height="100%">
+  <App id="app">
+    <pages>
+      <Page showHeader="false" enableScrolling="false">
+        <content>
+          <f:ShellBar
+            title="{i18n>appTitle}"
+            secondTitle="{i18n>appSubtitle}" />
+          <IconTabBar
+            id="tabs"
+            expandable="false"
+            stretchContentHeight="true"
+            applyContentPadding="false"
+            headerMode="Inline">
+            <items>
+              <IconTabFilter key="orders" icon="sap-icon://sales-order" text="{i18n>tabOrders}">
+                <mvc:XMLView viewName="salesagent.view.Orders" height="100%" />
+              </IconTabFilter>
+              <IconTabFilter key="assistant" icon="sap-icon://da" text="{i18n>tabAssistant}">
+                <mvc:XMLView viewName="salesagent.view.Assistant" height="100%" />
+              </IconTabFilter>
+            </items>
+          </IconTabBar>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

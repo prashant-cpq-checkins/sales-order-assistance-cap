@@ -1,0 +1,75 @@
+<mvc:View
+  controllerName="salesagent.controller.Orders"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  height="100%">
+  <Page showHeader="false" enableScrolling="true" class="sapUiResponsiveContentPadding">
+    <subHeader>
+      <OverflowToolbar>
+        <SearchField
+          id="search"
+          width="20rem"
+          placeholder="{i18n>searchPlaceholder}"
+          search=".onFilter" />
+        <Select id="statusFilter" selectedKey="" change=".onFilter">
+          <core:Item key="" text="{i18n>filterAll}" />
+          <core:Item key="A" text="{i18n>filterOpen}" />
+          <core:Item key="B" text="{i18n>filterInProcess}" />
+          <core:Item key="C" text="{i18n>filterCompleted}" />
+        </Select>
+        <ToolbarSpacer />
+        <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press=".onRefresh" />
+      </OverflowToolbar>
+    </subHeader>
+    <content>
+      <Table
+        id="ordersTable"
+        growing="true"
+        growingThreshold="25"
+        growingScrollToLoad="false"
+        noDataText="{i18n>noOrders}"
+        updateFinished=".onUpdateFinished"
+        items="{
+          path: '/SalesOrders',
+          parameters: { $count: true },
+          sorter: [
+            { path: 'creationDate', descending: true },
+            { path: 'ID', descending: true }
+          ]
+        }">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title id="ordersTitle" text="{i18n>ordersTitle}" level="H2" />
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colOrder}" /></Column>
+          <Column><Text text="{i18n>colCustomer}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colCreated}" /></Column>
+          <Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colSalesOrg}" /></Column>
+          <Column hAlign="End"><Text text="{i18n>colAmount}" /></Column>
+          <Column><Text text="{i18n>colStatus}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colDelivery}" /></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation" press=".onOrderPress">
+            <cells>
+              <ObjectIdentifier title="{ID}" text="{customerReference}" />
+              <Text text="{soldToParty}" />
+              <Text text="{creationDate}" />
+              <Text text="{salesOrganization}" />
+              <ObjectNumber number="{netAmount}" unit="{currency}" />
+              <ObjectStatus
+                text="{path: 'overallStatus', formatter: '.formatter.statusText'}"
+                state="{path: 'overallStatus', formatter: '.formatter.statusState'}" />
+              <ObjectStatus
+                text="{path: 'deliveryStatus', formatter: '.formatter.statusText'}"
+                state="{path: 'deliveryStatus', formatter: '.formatter.statusState'}" />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

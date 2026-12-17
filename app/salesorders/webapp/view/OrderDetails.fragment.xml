@@ -1,0 +1,67 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog
+    id="detailsDialog"
+    title="{i18n>orderTitle} {ID}"
+    contentWidth="56rem"
+    stretch="{device>/system/phone}">
+    <content>
+      <ObjectHeader
+        title="{= ${detail>/customerName} || ${soldToParty} }"
+        intro="{i18n>soldTo}: {soldToParty}"
+        number="{netAmount}"
+        numberUnit="{currency}"
+        responsive="true">
+        <attributes>
+          <ObjectAttribute title="{i18n>salesArea}" text="{salesOrganization} / {distributionChannel} / {division}" />
+          <ObjectAttribute title="{i18n>created}" text="{creationDate}" />
+          <ObjectAttribute title="{i18n>reference}" text="{customerReference}" />
+        </attributes>
+        <statuses>
+          <ObjectStatus
+            title="{i18n>status}"
+            text="{path: 'overallStatus', formatter: '.formatter.statusText'}"
+            state="{path: 'overallStatus', formatter: '.formatter.statusState'}" />
+          <ObjectStatus
+            title="{i18n>delivery}"
+            text="{path: 'deliveryStatus', formatter: '.formatter.statusText'}"
+            state="{path: 'deliveryStatus', formatter: '.formatter.statusState'}" />
+        </statuses>
+      </ObjectHeader>
+      <Table
+        id="itemsTable"
+        class="sapUiSmallMarginTop"
+        items="{
+          path: '/SalesOrderItems',
+          suspended: true,
+          parameters: { $count: true }
+        }">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="{i18n>itemsTitle}" level="H3" />
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column width="5rem"><Text text="{i18n>colItem}" /></Column>
+          <Column><Text text="{i18n>colMaterial}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colDescription}" /></Column>
+          <Column hAlign="End"><Text text="{i18n>colQuantity}" /></Column>
+          <Column hAlign="End"><Text text="{i18n>colItemAmount}" /></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{itemNo}" />
+              <Text text="{material}" />
+              <Text text="{description}" />
+              <ObjectNumber number="{quantity}" unit="{unit}" />
+              <ObjectNumber number="{netAmount}" unit="{currency}" />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+    <endButton>
+      <Button text="{i18n>close}" press=".onCloseDetails" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

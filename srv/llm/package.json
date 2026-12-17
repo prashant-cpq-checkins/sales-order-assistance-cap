@@ -1,0 +1,8 @@
+{
+  "name": "@sales-agent/cloudflare-llm",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers AI chat model adapter for CAP agents",
+  "type": "module",
+  "main": "index.js",
+  "private": true
+}

@@ -1,0 +1,101 @@
+html,
+body,
+#content {
+  height: 100%;
+}
+
+.chatList {
+  padding: 1rem 1.5rem 0.5rem;
+  background: transparent;
+}
+
+.chatList .sapMLIB {
+  background: transparent;
+  border: 0;
+}
+
+.chatRow {
+  padding: 0.25rem 0;
+}
+
+.bubble {
+  max-width: 48rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  line-height: 1.45;
+  font-family: var(--sapFontFamily);
+  font-size: var(--sapFontSize);
+  overflow-wrap: anywhere;
+}
+
+.bubble p {
+  margin: 0 0 0.5rem;
+}
+
+.bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.bubble--assistant {
+  background: var(--sapTile_Background);
+  color: var(--sapTextColor);
+  border: 1px solid var(--sapTile_BorderColor);
+}
+
+.bubble--user {
+  background: var(--sapButton_Emphasized_Background);
+  color: var(--sapButton_Emphasized_TextColor);
+}
+
+.bubble--error {
+  background: var(--sapErrorBackground);
+  color: var(--sapErrorColor);
+  border-color: var(--sapErrorBorderColor);
+}
+
+.bubble--approval {
+  border-color: var(--sapCriticalBorderColor);
+  background: var(--sapCriticalBackground);
+}
+
+.bubble table {
+  border-collapse: collapse;
+  margin: 0.25rem 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.bubble th,
+.bubble td {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--sapList_BorderColor);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bubble th {
+  background: var(--sapList_HeaderBackground);
+  font-weight: 600;
+}
+
+.bubble ul,
+.bubble ol {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+.bubble code {
+  font-family: var(--sapFontMonospaceFamily, monospace);
+  background: var(--sapField_Background);
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+}
+
+.chatSuggestions {
+  padding: 0.5rem 1.5rem;
+}
+
+.chatBusy {
+  padding: 0.5rem 1.5rem;
+  text-align: left;
+}

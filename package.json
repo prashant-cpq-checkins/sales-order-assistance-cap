@@ -1,0 +1,71 @@
+{
+  "name": "sales-order-agent-capm",
+  "version": "1.0.0",
+  "description": "Sales order assistant built with SAP CAP, MCP and A2A",
+  "type": "module",
+  "dependencies": {
+    "@cap-js/agents": "^0.9.11",
+    "@cap-js/mcp": "^1.5.0",
+    "@sap/cds": "^10",
+    "@sales-agent/cloudflare-llm": "file:srv/llm",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test:prompts": "node test/run-prompts.js",
+    "test:create": "node test/create-order.js"
+  },
+  "cds": {
+    "requires": {
+      "kinds": {
+        "cloudflare": {
+          "impl": "@sales-agent/cloudflare-llm"
+        }
+      },
+      "llm": {
+        "kind": "cloudflare",
+        "model": "@cf/openai/gpt-oss-120b",
+        "credentials": {
+          "baseURL": "https://api.cloudflare.com/client/v4/accounts/25f9ea5cb0608c9a630bfe82cda8e3ec/ai/v1"
+        }
+      },
+      "API_SALES_ORDER_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_SALES_ORDER_SRV",
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "API_BUSINESS_PARTNER": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_BUSINESS_PARTNER"
+      }
+    },
+    "salesAgent": {
+      "create": {
+        "orderType": "OR",
+        "salesOrganization": "ZKSO",
+        "distributionChannel": "ZK",
+        "division": "ZG",
+        "maxQuantity": 100
+      }
+    },
+    "agents": {
+      "quotas": {
+        "maxToolCallsPerTask": 12,
+        "maxIncomingMessageLength": 1000,
+        "maxTasksPerHourPerUser": 100,
+        "maxExecutionTimePerTask": "2min"
+      }
+    }
+  },
+  "private": true,
+  "overrides": {
+    "deepagents": "1.16.5"
+  }
+}
