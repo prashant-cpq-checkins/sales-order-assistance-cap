@@ -11,7 +11,9 @@ if (SAP_URL && SAP_USERNAME && SAP_PASSWORD) {
       authentication: 'BasicAuthentication',
       username: SAP_USERNAME,
       password: SAP_PASSWORD,
-      headers: { 'sap-client': SAP_CLIENT }
+      headers: { 'sap-client': SAP_CLIENT },
+      // The SAP Cloud SDK ignores NODE_TLS_REJECT_UNAUTHORIZED, so honour it here (dev systems with expired certificates only)
+      isTrustingAllCertificates: process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0'
     }
   }
 }

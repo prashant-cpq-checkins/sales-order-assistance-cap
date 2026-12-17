@@ -32,7 +32,7 @@
         "kind": "cloudflare",
         "model": "@cf/openai/gpt-oss-120b",
         "credentials": {
-          "baseURL": "https://api.cloudflare.com/client/v4/accounts/25f9ea5cb0608c9a630bfe82cda8e3ec/ai/v1"
+          "baseURL": "https://api.cloudflare.com/client/v4/accounts/229c3c1c34332e98ade920ab93429249/ai/v1"
         }
       },
       "API_SALES_ORDER_SRV": {
